@@ -118,8 +118,8 @@ def main():
     parser.add_option('--DOIMAGING', dest='do_imaging', action='store_false', default=True,
                       help='switch to exclude final imaging. [default do final imaging]')
 
-    parser.add_option('--DODELMAKSIMAGES', dest='dodelmaskimages', action='store_false', default=True,
-                      help='delete mask images for LSM modeling. [default delete them]')
+    parser.add_option('--KEEPMASKIMAGES', dest='dodelmaskimages', action='store_false', default=True,
+                      help='keep mask images for LSM modeling. [default delete them]')
 
     # ----
 
@@ -432,7 +432,7 @@ def main():
             
             CALTAB  = 'SC'+str(sc_marker)+'_CALTAB_'+selfcal_modes[sc]
 
-            addgaintable, addinterp = C2GC.calib_data(MSFILE,CALTAB,ddir,selfcal_solint[sc],selfcal_modes[sc],selfcal_refant,selfcal_uvrange,selfcal_interp[sc],addgaintable,addinterp)
+            addgaintable, addinterp = C2GC.calib_data(MSFILE,CALTAB,ddir,wdir,selfcal_solint[sc],selfcal_modes[sc],selfcal_refant,selfcal_uvrange,selfcal_interp[sc],addgaintable,addinterp)
 
             # store calibrations to account for
             # the individual calibration steps 

@@ -294,13 +294,13 @@ def delmodel(MSFILE,datadir):
     return []
 
 
-def calib_data(MSFILE,CALTAB,homedir,solint,calmode,refant,uvrange,inter='nearest',addgaintable=[],addinterp=[]):
+def calib_data(MSFILE,CALTAB,ddir,wdir,solint,calmode,refant,uvrange,inter='nearest',addgaintable=[],addinterp=[]):
     """
     calibrates the data and applies it
     """
 
-    msfile = homedir + MSFILE
-    caltab = homedir + CALTAB
+    msfile = ddir + MSFILE
+    caltab = wdir + CALTAB
 
 
     casatasks.gaincal(vis=msfile,uvrange=uvrange,caltable=caltab,gaintype='T',solnorm=False,solint=solint,refant=refant,\
